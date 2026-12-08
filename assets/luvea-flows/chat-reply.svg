@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img" aria-label="Send, wait &amp; continue — image placeholder">
+<rect width="393" height="852" rx="34" fill="#fafafa"/>
+<rect x=".5" y=".5" width="392" height="851" rx="33.5" fill="none" stroke="#d7d7d7"/>
+
+<path d="M175 315.24h43m-21.5-21.5v43" stroke="#bcbcbc" stroke-width="1.5"/>
+<text text-anchor="middle" fill="#303030" font-family="Arial,sans-serif" font-size="34" font-weight="500"><tspan x="196.5" y="403.848">Send, wait &amp; continue</tspan></text>
+<text x="196.5" y="493.308" text-anchor="middle" fill="#929292" font-family="Arial,sans-serif" font-size="20">Screen placeholder</text>
+</svg>

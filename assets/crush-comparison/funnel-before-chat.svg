@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812" role="img" aria-label="Messages · Before — image placeholder">
+<rect width="375" height="812" rx="34" fill="#fafafa"/>
+<rect x=".5" y=".5" width="374" height="811" rx="33.5" fill="none" stroke="#d7d7d7"/>
+<rect x="142" y="14" width="91" height="19" rx="9.5" fill="#222"/><path d="M145 791h85" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+<path d="M166 300.44h43m-21.5-21.5v43" stroke="#bcbcbc" stroke-width="1.5"/>
+<text text-anchor="middle" fill="#303030" font-family="Arial,sans-serif" font-size="25" font-weight="500"><tspan x="187.5" y="384.888">Messages · Before</tspan></text>
+<text x="187.5" y="470.148" text-anchor="middle" fill="#929292" font-family="Arial,sans-serif" font-size="14">Screen placeholder</text>
+</svg>

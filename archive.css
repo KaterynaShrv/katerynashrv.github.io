@@ -1,0 +1,59 @@
+/* The archive keeps the portfolio palette and uses inline draggable image windows. */
+#archive .archive-canvas{height:100svh;min-height:640px;overflow:hidden;transition:none}
+#archive .archive-items{position:absolute;inset:0;display:block;pointer-events:none}
+#archive .archive-item{position:absolute;left:0;top:0;width:180px;height:240px;padding:0;margin:0;border:0;border-radius:16px;background:#fff;aspect-ratio:auto;opacity:0;pointer-events:none;transform:none!important;translate:none;scale:none;rotate:0deg;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s;box-shadow:0 1px 2px #00000014,0 12px 28px -10px #00000047;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#archive .archive-canvas.is-open .archive-item{opacity:1;pointer-events:auto}
+#archive .archive-item>img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#archive .archive-item:focus-visible{outline:3px solid #4b6968;outline-offset:6px;transform:scale(1.05)!important}
+#archive .archive-item.is-dragging{cursor:grabbing;transition:none;transform:scale(1.035)!important;box-shadow:0 1px 2px #00000019,0 20px 40px -12px #00000057}
+#archive .archive-folder-button{left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;transition:opacity .3s}
+#archive .folder{display:block;width:308px;height:264px;transform:none;margin:0;transition:scale .45s cubic-bezier(.34,1.56,.64,1)}
+#archive .is-pressed .folder{scale:.96}
+#archive .folder-back{top:32px;height:232px;border-radius:16px;box-shadow:0 24px 48px -24px #00000059}
+#archive .folder-back:before{top:-32px;width:116px;height:48px;border-radius:14px}
+#archive .folder-front{bottom:0;height:184px;border-radius:16px;transform:none;background:linear-gradient(180deg,#8ba8a064,#6d8d85a8 36%,#4b6968db);backdrop-filter:blur(3px) saturate(130%);-webkit-backdrop-filter:blur(3px) saturate(130%);box-shadow:inset 0 1px #ffffff99,inset 0 0 0 1.5px #ffffff4d,0 12px 28px -14px #0006;transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+#archive .folder-paper{border:1px solid #ffffff99;box-shadow:0 8px 20px -8px #0006;transform:translateY(var(--peek-lift,0px)) rotate(var(--paper-angle));transition:transform .5s cubic-bezier(.34,1.4,.64,1),opacity .25s}
+#archive .paper-one{left:8px;top:52px;width:154px;height:105px;--paper-angle:-4deg}
+#archive .paper-two{left:128px;top:36px;width:55px;height:120px;--paper-angle:0deg}
+#archive .paper-three{left:154px;top:48px;width:154px;height:100px;--paper-angle:4deg}
+#archive .folder-paper img{object-fit:contain;background:#fff}
+#archive .folder-caption{display:flex;margin-top:16px;transition:opacity .25s}
+#archive .archive-canvas.is-open .folder-caption{opacity:0}
+#archive .archive-canvas.is-open .folder-paper{opacity:0;transform:translateY(24px) rotate(var(--paper-angle)) scale(.9)}
+#archive .archive-hint{left:24px;right:24px;bottom:24px;font-size:13px;line-height:1.6;transition:opacity .3s;pointer-events:none}
+#archive .archive-hint.is-explored{opacity:0}
+@media(hover:hover){
+  #archive .archive-canvas.is-open .archive-item:hover{transform:scale(1.05)!important;box-shadow:0 1px 2px #00000019,0 20px 40px -12px #00000057}
+  #archive .archive-folder-button:hover .folder-paper{--peek-lift:-12px}
+  #archive .archive-folder-button:hover .folder-front{transform:translateY(1px)}
+}
+@media(max-width:640px){
+  #archive .archive-canvas{height:100svh;min-height:640px}
+  #archive .archive-canvas.is-open .archive-folder-button{opacity:.18}
+  #archive .folder{width:252px;height:216px}
+  #archive .folder-back{top:26px;height:190px}
+  #archive .folder-back:before{top:-26px;width:96px;height:40px}
+  #archive .folder-front{height:152px}
+  #archive .paper-one{left:6px;top:43px;width:126px;height:86px}
+  #archive .paper-two{left:105px;top:29px;width:45px;height:98px}
+  #archive .paper-three{left:126px;top:39px;width:126px;height:82px}
+}
+@media(prefers-reduced-motion:reduce){#archive .archive-item,#archive .folder,#archive .folder-paper,#archive .folder-front,#archive .folder-caption{transition:none}}
+
+#archive .archive-canvas.is-open .archive-hint{top:var(--archive-hint-top);bottom:auto}
+#archive .folder-front:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--light-x,70%) var(--light-y,15%),#ffffff80,transparent 58%),linear-gradient(125deg,#dce9ff14,#f5d6e220 40%,#def8e914 75%);opacity:.2;transition:opacity .4s;mix-blend-mode:screen}
+@media(hover:hover){#archive .archive-folder-button:hover .folder-front:after{opacity:.7}}
+
+/* An image-sized white viewer over a light, blurred view of the page. */
+.archive-popup{inset:0;margin:auto;padding:16px;border:1px solid #ffffffb3;border-radius:24px;width:fit-content;max-width:calc(100vw - 64px);max-height:calc(100dvh - 64px);background:#fff;color:var(--ink);box-shadow:0 24px 80px #24363226;overflow:auto;overscroll-behavior:contain}
+.archive-popup::backdrop{background:rgb(243 242 238 / 58%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.archive-popup[open]{animation:archive-popup-in .22s ease-out}
+.archive-popup-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:12px;padding-left:4px}
+.archive-popup-header h2{font-size:16px;line-height:1.5;font-weight:500;letter-spacing:0}
+.archive-popup-close{flex:none;width:40px;height:40px;padding:10px;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--ink)}
+.archive-popup-close:hover{background:#e5ebe7}
+.archive-popup-close svg{width:20px;height:20px}
+#archive-popup-image{display:block;width:auto;height:auto;max-width:min(1200px,calc(100vw - 98px));max-height:calc(100dvh - 150px);object-fit:contain;margin:auto;border-radius:12px}
+@keyframes archive-popup-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:640px){.archive-popup{padding:10px;border-radius:18px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px)}.archive-popup-header{gap:12px;margin-bottom:8px}.archive-popup-header h2{font-size:14px}#archive-popup-image{max-width:calc(100vw - 46px);max-height:calc(100dvh - 112px);border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.archive-popup[open]{animation:none}}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="Continue Watching · episode, remaining time &amp; play action — image placeholder">
+<rect width="1000" height="340" rx="34" fill="#fafafa"/>
+<rect x=".5" y=".5" width="999" height="339" rx="33.5" fill="none" stroke="#d7d7d7"/>
+
+<path d="M478.5 125.8h43m-21.5-21.5v43" stroke="#bcbcbc" stroke-width="1.5"/>
+<text text-anchor="middle" fill="#303030" font-family="Arial,sans-serif" font-size="34" font-weight="500"><tspan x="500" y="138.16">Continue Watching · episode, remaining</tspan><tspan x="500" y="184.16">time &amp; play action</tspan></text>
+<text x="500" y="196.86" text-anchor="middle" fill="#929292" font-family="Arial,sans-serif" font-size="20">Screen placeholder</text>
+</svg>
